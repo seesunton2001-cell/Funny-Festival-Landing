@@ -77,6 +77,43 @@ html,body{overscroll-behavior:none;background:#05070c;-webkit-text-size-adjust:1
 @media(pointer:coarse) and (min-width:601px) and (min-height:501px){#gear,#micb,#gate,#asyn,#ymus,#pause,#tprev,#tnext,#live,#full,#gacc{zoom:.8}#cams,#stg{zoom:.86}.bl{font-size:12px}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chonburi&family=IBM+Plex+Sans+Thai:wght@400;500&display=swap">
+<style>
+#mstg,#mcam,#ail,#mrow{display:none}
+@media(max-width:600px){
+html body header{left:14px;top:10px;right:64px}
+html body h1{font-size:20px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #cdchip{left:14px;top:40px;transform:none;font-size:12.5px;padding:3px 10px;background:rgba(14,20,38,.35);border:1px solid rgba(255,255,255,.18)}
+html body #ail{display:flex;position:fixed;left:14px;top:70px;z-index:2;height:26px;min-height:0;align-items:center;gap:7px;padding:0 10px;border-radius:99px;background:rgba(14,20,38,.35);border:1px solid rgba(255,255,255,.18);color:#fff;font:600 12px/1 system-ui,sans-serif;max-width:calc(100vw - 28px);white-space:nowrap;overflow:hidden}
+#cdchip[hidden]~#ail{top:40px}
+#ail canvas{width:28px;height:14px;flex:0 0 28px}#ail span{overflow:hidden;text-overflow:ellipsis}#ail em{display:flex;gap:3px;flex:0 0 auto}#ail em b{width:9px;height:9px;border-radius:50%;display:block}
+html body #mvn{top:102px;font-size:13px;padding:5px 14px}
+html body #micb,html body #gate,html body #asyn,html body.sk #asyn,html body #gacc,html body.sk #gacc,html body #full,html body #live,html body.sk #live{display:none!important}
+html body #gear{right:14px;top:10px;zoom:1;width:40px;height:40px;background:rgba(14,20,38,.5);border:1px solid rgba(255,255,255,.18)}
+html body #gear svg{width:21px;height:21px}
+html body #tprev,html body #tnext,html body #pause,html body.sk #pause,html body #ymus,html body #mstg,html body #mcam{position:fixed;top:auto;right:auto;bottom:30px;zoom:1;width:40px;height:40px;padding:0;border-radius:50%;place-items:center;background:rgba(14,20,38,.4);border:1px solid rgba(255,255,255,.2);color:#fff;z-index:3}
+html body #tprev:not([hidden]),html body #tnext:not([hidden]),html body #pause:not([hidden]),html body #ymus,html body #mstg,html body #mcam{display:grid}
+html body #tprev svg,html body #tnext svg,html body #pause svg,html body #ymus svg,html body #mstg svg,html body #mcam svg{width:18px;height:18px}
+html body #tprev{left:calc(50% - 101px)}
+html body #pause,html body.sk #pause{left:calc(50% - 50px);bottom:25px;width:50px;height:50px;border:1.5px solid rgba(255,255,255,.55)}
+html body #pause[aria-pressed=true]{background:rgba(201,138,18,.55)}
+html body #pause svg{width:21px;height:21px}
+html body #tnext{left:calc(50% + 11px)}
+html body #ymus{left:calc(50% + 62px);background:rgba(31,157,87,.6)}
+html body #mstg{left:14px}html body #mcam{left:auto;right:14px}
+#mstg span,#mcam span{position:absolute;left:50%;top:43px;transform:translateX(-50%);font:700 9.5px/1 system-ui,sans-serif;white-space:nowrap;text-shadow:0 1px 3px #000}
+body.pstg #mstg,body.pcam #mcam{background:#1d6f86;border-color:#7fe0ff}
+html body #stg,html body #cams{display:none;zoom:1;position:fixed;left:10px;right:10px;top:auto;bottom:88px;transform:none;max-width:none;max-height:56vh;overflow-y:auto;margin:0;opacity:1;padding:10px;border-radius:18px;background:rgba(14,20,38,.8);border:1px solid rgba(127,224,255,.5);grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;justify-items:center;z-index:3}
+html body.pstg #stg,html body.pcam #cams{display:grid}
+html body #stg button,html body #cams button{width:40px;height:40px;flex:none}
+html body #stg .bl,html body #cams .bl{grid-column:1/-1;justify-self:start;font-size:12px;color:#7fe0ff;margin:0}
+html body #chord{display:none}
+html body.aiopen #chord:not([hidden]){display:flex;left:14px;right:auto;bottom:88px;max-width:calc(100vw - 28px)}
+html body.pstg #chord,html body.pcam #chord{display:none}
+html body #set{left:10px;right:10px;top:auto;bottom:88px;width:auto;max-height:54%;z-index:4}
+#set #mrow{display:grid;margin:8px 0 2px}#set #mrow button{min-height:40px}#set #mrow button[hidden]{display:none}
+body.clean #mstg,body.clean #mcam,body.clean #ail{visibility:hidden}
+}
+</style>
 </head>
 <body>
 <div id="yt"></div>
@@ -193,7 +230,7 @@ import {mergeGeometries,mergeVertices} from 'three/addons/utils/BufferGeometryUt
 
 // throw away anything an older copy of this page left in the browser, so a reopened page is always the new one
 try{caches?.keys().then(k=>k.forEach(n=>caches.delete(n)));navigator.serviceWorker?.getRegistrations().then(r=>r.forEach(x=>x.unregister()))}catch(e){}
-const VERSION='v91'; // shown in the settings panel and in the file name, raised on every update
+const VERSION='v93';const __seen={},oops=(k,e)=>{if(!__seen[k]){__seen[k]=1;console.error('[stage] '+k+':',e)}}; // shown in the settings panel and in the file name, raised on every update
 const $=id=>document.getElementById(id), {sin,cos,PI,abs,min,max,sqrt,floor}=Math;
 const outside=!(window.claude||/claude|anthropic/i.test(location.hostname)); // a copy opened on its own, not inside Claude
 const edgeU={value:0};let edgeOn=true,ytObj=null,wallK=1,ytSide=(()=>{try{const v=localStorage.getItem('ytSide');return v===null?0:+v}catch(e){return 0}})(),ytState=null,ytHush=true,moveK=1,yq=false,yl=1;
@@ -3401,7 +3438,7 @@ const JX=[7.5,12,17,24,30,36,42,48,54],JN=JX.length*2,JP=100,jH=new Float32Array
 const gbC=document.createElement('canvas');gbC.width=gbC.height=256;const gbX=gbC.getContext('2d'),gbT=new THREE.CanvasTexture(gbC);gbT.colorSpace=THREE.SRGBColorSpace;let gbW=-1;
 const GOBO=[['ดาว',x=>{for(const [a,b,r] of[[0,0,46],[-70,-46,24],[72,-40,26],[-58,62,26],[62,66,22],[4,-88,18]]){x.beginPath();for(let i=0;i<10;i++){const q=i*PI/5-PI/2,R=i%2?r*.42:r;x.lineTo(a+R*cos(q),b+R*sin(q))}x.fill()}}],['จุด',x=>{for(let r=0;r<5;r++)for(let i=0;i<max(1,r*6);i++){const q=i/max(1,r*6)*2*PI+r*.4;x.beginPath();x.arc(r*27*cos(q),r*27*sin(q),9.5,0,7);x.fill()}}],
  ['ใบไม้',x=>{for(let i=0;i<16;i++){const q=i*2.4,r=22+i*6.4;x.save();x.translate(r*cos(q),r*sin(q));x.rotate(q*1.7);x.beginPath();x.moveTo(-26,0);x.quadraticCurveTo(0,-19,26,0);x.quadraticCurveTo(0,19,-26,0);x.fill();x.restore()}}],['ก้นหอย',x=>{x.lineWidth=17;x.lineCap='round';for(let a=0;a<3;a++){x.beginPath();for(let i=0;i<=40;i++){const q=a*2.094+i*.085,r=8+i*2.9;x.lineTo(r*cos(q),r*sin(q))}x.stroke()}}],['ลายตาข่าย',x=>{x.lineWidth=9;for(let i=-4;i<=4;i++){x.beginPath();x.moveTo(-130,i*30-34);x.lineTo(130,i*30+34);x.moveTo(i*30+34,-130);x.lineTo(i*30-34,130);x.stroke()}}]];
-const drawGobo=w=>{const k=goboPat<0?floor(U.bt.value/16)%GOBO.length:goboPat;gbX.setTransform(1,0,0,1,0,0);gbX.globalAlpha=1;gbX.fillStyle='#000';gbX.fillRect(0,0,256,256);if(w>.01){gbX.translate(128,128);gbX.rotate(U.t.value*(.18+.3*U.mv.value));gbX.fillStyle=gbX.strokeStyle='#fff';GOBO[(k+GOBO.length)%GOBO.length][1](gbX);gbX.setTransform(1,0,0,1,0,0)}gbX.globalAlpha=1-w*.9;gbX.fillStyle='#fff';gbX.fillRect(0,0,256,256);gbT.needsUpdate=true};
+const drawGobo=w=>{if(window.__throwGobo)throw new Error('gobo test');const GL=GOBO.length,k0=goboPat<0?floor(U.bt.value/16):goboPat,k=Number.isInteger(k0)?((k0%GL)+GL)%GL:0;gbX.setTransform(1,0,0,1,0,0);gbX.globalAlpha=1;gbX.fillStyle='#000';gbX.fillRect(0,0,256,256);if(w>.01){gbX.translate(128,128);gbX.rotate(U.t.value*(.18+.3*U.mv.value));gbX.fillStyle=gbX.strokeStyle='#fff';(GOBO[k]||GOBO[0])[1](gbX);gbX.setTransform(1,0,0,1,0,0)}gbX.globalAlpha=1-w*.9;gbX.fillStyle='#fff';gbX.fillRect(0,0,256,256);gbT.needsUpdate=true};
 drawGobo(0);spots.forEach(l=>l.map=gbT);
 // strobes for the stages whose own set has none: on the stage lip, the inner towers and along the side screens
 const strobePlace=f=>{for(const s of[-1,1]){for(const x of[6,12,18])f(s*x,3.75,-9+12.6*sqrt(1-(x/21.5)**2)-1.1,s*.12,-.45);for(const y of[17,19.5,22])f(s*19.8,y,-4.7,0,0);for(const u of[-12,-6,0,6,12])f(s*(50+.92*u),28.3,4.6+.39*u,-s*.4,.12)}};
@@ -3501,7 +3538,7 @@ const rigStep=dt=>{introStep();readLook(dt);const W=LOOKS[part].w;for(const [k] 
  for(const l of spots){tv.copy(l.position);tv2.copy(l.target.position).sub(tv);shaft(i++,1,tv,tv2,tv2.length()*.92,tv2.length()*.36,rc[i%4],rw.gobo*n*.3)}for(const s of[-1,1]){tv.set(s*46,21.6,-3);tv2.set(-s*(.5+.3*sin(q*.3)),.28+.12*sin(q*.2),.8);shaft(i++,1,tv,tv2,56,11,rc[1],eco?0:rw.gobo*n*.26)}
  for(const s of[-1,1])UPX.forEach((x,k)=>{tv.set(s*x,.8,-13.4);tv2.set(-s*.05,1,-.06+.05*sin(q*.5+k));shaft(i++,2,tv,tv2,25+3*sin(k*2),5.2,rc[k%2?2:0],(eco||bigStage())&&k%2?0:(bigStage()?.4:.7)*rw.up*n*(.5+.18*sin(clk*PI/2-k*.8)))});
  shafts.instanceMatrix.needsUpdate=shafts.instanceColor.needsUpdate=shK.needsUpdate=true;
- pts.forEach(o=>o.l.intensity*=1+.2*rw.wash);const g=rw.gobo*min(1,n*1.4);if(g>.02||gbW>.02){if(!(eco||quality)||frame%3===0){gbW=g;drawGobo(g)}spots.forEach(l=>l.intensity*=1+2.4*g)}
+ pts.forEach(o=>o.l.intensity*=1+.2*rw.wash);const g=rw.gobo*min(1,n*1.4);if(g>.02||gbW>.02){if(!(eco||quality)||frame%3===0){gbW=g;try{drawGobo(g)}catch(e){oops('gobo',e);rigOn.gobo=false;document.querySelector('[data-rig="gobo"]')?.setAttribute('aria-pressed',false)}}spots.forEach(l=>l.intensity*=1+2.4*g)}
  const u=ledM.material.uniforms;u.ks.value=rw.strip*dayK*1.15;u.kp.value=rw.pixel*dayK*1.15;u.fast.value+=((part==='build'?1:0)-u.fast.value)*min(1,dt*1.2);
  // blinders open on the first hit of a drop, then every eighth hit; they share the strobes' hits, so flashes never add up past three a second
  if(hitN!==seenHit){seenHit=hitN;if(rw.blind>.2&&(blT===-1||hitN%8===0))blT=t}
@@ -3512,7 +3549,7 @@ const rigStep=dt=>{introStep();readLook(dt);const W=LOOKS[part].w;for(const [k] 
 /* ---------- animation ---------- */
 let BPM=124,clk=0,pull=0,amp=1,realDt=0;let beatPh=0,t=0,auto=12,audioT=null,frame=0,mixT=0;
 const step=dt=>{t+=dt;U.t.value=t;{ // one continuous beat clock; sources only nudge it, so dancers never jump
-  let d=0;if(audioT){d=audioT()-lagB()-clk;d-=Math.round(d);d*=.3}else{d=pull*min(1,dt*5);pull-=d}clk+=max(0,(realDt||dt)*BPM/60+d)}
+  if(!Number.isFinite(pull)){oops('beat nudge',new Error('nudge was '+pull));pull=0}let d=0;if(audioT){d=audioT()-lagB()-clk;d-=Math.round(d);d*=.3}else{d=pull*min(1,dt*5);pull-=d}const adv=max(0,(realDt||dt)*BPM/60+d);if(Number.isFinite(adv))clk+=adv;else oops('beat clock',new Error('step was '+adv+', BPM '+BPM))}
  const beats=clk,sway=beats*.484;beatPh=beats%1;U.bt.value=beats;U.beat.value=Math.exp(-beatPh*4.5)*amp;{ // how much the people move: still when there is no music, more with a livelier and quicker song
   talkNow=talkMode==='on'||(talkMode==='auto'&&aiOn&&!!ear&&talkA);{const x=talkNow?'กำลังพูด: ไฟหรี่ เคลื่อนไหวน้อย':talkMode==='auto'&&!aiOn?'โหมดอัตโนมัติใช้ได้เมื่อเปิด AI ฟังเพลง':'';if($('talkn').textContent!==x)$('talkn').textContent=x}const on=talkNow?.12:yq||(ear&&!hearing)?.34:1;moveK+=(on-moveK)*min(1,dt*(on<moveK?2.5:5));U.amp.value=amp*moveK;const k=min(1,max(0,(BPM-78)/42)),q=min(1,max(0,(BPM-142)/14));U.mv.value+=(mood*(.5+.5*k)-U.mv.value)*min(1,dt*1.5);U.hf.value+=(q-U.hf.value)*min(1,dt*2)}U.hype.value=max(0,U.hype.value-dt*.22);
  // mood: heard from the music when there is some, otherwise a slow rise and fall so both kinds of dance are seen
@@ -3750,10 +3787,10 @@ const chCard=real=>{if((chT-=real)>0)return;chT=.1;const show=chordOn&&(!!ear||!
  if(c&&c.name!==chLast){if(chLast){chHist.push(chLast);if(chHist.length>5)chHist.shift()}chLast=c.name;set('chh',chHist.join('  '))}};
 const onsets=sr=>{const n=Math.round(sr/HOP),a=1-Math.exp(-2*Math.PI*150/sr);let l1=0,l2=0,px=0,El=0,Eh=0,c=0,sl=-9,sh=-9;const env=[];let level=0,kick=0,fast=0,slow=0,nn=0;
  return{env,get n(){return nn},get level(){return level},get kick(){const k=kick;kick=0;return k},get mood(){return Math.min(1,fast*7+Math.min(.3,level*5))}, // how busy and loud the last second or two has been
- push(buf,from){for(let i=from;i<buf.length;i++){const x=buf[i];l1+=a*(x-l1);l2+=a*(l1-l2);const d=x-px;px=x;El+=l2*l2;Eh+=d*d;if(++c===n){const L=Math.log10(El/n+1e-8),H=Math.log10(Eh/n+1e-8);if(sl>-8&&L-sl>.62&&L>-4.2)kick=max(kick,min(1,max(.35,.35+(L+3.6)*.36))); // low band jumped: a bass hit
+ push(buf,from){for(let i=from;i<buf.length;i++){let x=buf[i];if(!(x-x===0))x=0;l1+=a*(x-l1);l2+=a*(l1-l2);const d=x-px;px=x;El+=l2*l2;Eh+=d*d;if(++c===n){const L=Math.log10(El/n+1e-8),H=Math.log10(Eh/n+1e-8);if(sl>-8&&L-sl>.62&&L>-4.2)kick=max(kick,min(1,max(.35,.35+(L+3.6)*.36))); // low band jumped: a bass hit
  nn++;env.push(Math.min(2,Math.max(0,L-sl))+.45*Math.min(2,Math.max(0,H-sh)));{const o=env[env.length-1];fast+=(o-fast)/150;slow=slow?slow+(o-slow)/1500:o+.001;}sl+=(L-sl)*(L>sl?.6:.12);sh+=(H-sh)*(H>sh?.6:.12);level=level*.97+Math.sqrt((El+Eh)/n)*.03;El=Eh=c=0;if(env.length>800)env.shift()}}}}};
 // ---- tempo and beat phase from the onset envelope (100 values a second). Kept apart from the page so it can be tested alone.
-const tempo=env=>{const n=env.length;if(n<350)return null;let m=0;for(const v of env)m+=v;m/=n;if(m<1e-6)return null;const x=env.map(v=>v-m),ac=L=>{let s=0;for(let i=L;i<n;i++)s+=x[i]*x[i-L];return s/(n-L)},A=[],z=ac(0);if(z<1e-5)return null;const top=Math.min(n-60,400);for(let L=0;L<=top;L++)A[L]=ac(L)/z;
+const tempo=env=>{const n=env.length;if(n<350)return null;let m=0;for(const v of env)m+=v;m/=n;if(!(m>=1e-6))return null;const x=env.map(v=>v-m),ac=L=>{let s=0;for(let i=L;i<n;i++)s+=x[i]*x[i-L];return s/(n-L)},A=[],z=ac(0);if(!(z>=1e-5))return null;const top=Math.min(n-60,400);for(let L=0;L<=top;L++)A[L]=ac(L)/z;
  const at=L=>{const i=Math.floor(L),f=L-i;return(A[i]??0)*(1-f)+(A[i+1]??0)*f},pk=L=>Math.max(at(L-1),at(L),at(L+1)),
   har=L=>{let s=0;const K=Math.max(1,Math.floor((top-2)/L));for(let k=1;k<=K;k++)s+=pk(k*L);return s/K}, // how well every multiple of this period repeats: a wrong 2:3 guess lands on weak lags half the time
   sm=j=>env[j]+.5*((env[j-1]??0)+(env[j+1]??0)),
@@ -3767,7 +3804,7 @@ const tempo=env=>{const n=env.length;if(n<350)return null;let m=0;for(const v of
 // Holds a tempo and a beat position steady: a new tempo must be heard several times running, a tempo that is a simple multiple of the old one longer still, and the beat only jumps when another position has clearly won for two seconds.
 const tracker=()=>{let cur=0,heard=[],off=0,alt=0;
  return{get bpm(){return cur},reset(){cur=0;heard=[];off=0;alt=0},
-  est(env,cp){const r=tempo(env);if(!r||r.conf<.12)return r?{weak:true}:null;heard.push(r.bpm);if(heard.length>5)heard.shift();const base=[...heard].sort((a,b)=>a-b)[heard.length>>1];let moved=false;
+  est(env,cp){const r=tempo(env);if(!r||!(r.conf>=.12)||!(r.bpm>0&&r.bpm<1e4)||r.since!==r.since||!r.F.length)return r?{weak:true}:null;heard.push(r.bpm);if(heard.length>5)heard.shift();const base=[...heard].sort((a,b)=>a-b)[heard.length>>1];let moved=false;
    if(!cur){cur=r.bpm;moved=true}else{const q=r.bpm/cur,k=[1,2,.5].find(k=>Math.abs(q/k-1)<.04); // the same pulse heard at double or half speed keeps the level we are on and only refines it
     if(k){off=0;cur+=(r.bpm/k-cur)*.35}else{const rel=[1.5,2/3,4/3,.75,3,1/3].some(k=>Math.abs(q/k-1)<.04);if(++off>=(rel?10:3)&&Math.abs(r.bpm-base)/base<.04){off=0;cur=r.bpm;moved=true}else return{bpm:cur,hold:true}}}
    const F=r.F,N=F.length,P=r.P,Pc=6000/cur,pi=Math.round(r.since*P*2)%N,top=F[pi]??0;
@@ -3784,7 +3821,7 @@ const setGain=v=>{micGain=min(40,max(1,v));if(ear?.stream)ear.g.gain.value=micGa
 const MIN=60,MAX=190;let earName='ไมค์',source='bpm',ear=null,mult=1,heard=[],off=0,quiet=0,tick=0;
 const say=x=>{if($('note').textContent!==x)$('note').textContent=x};
 const showBpm=()=>{const b=Math.round(BPM);if($('bpmv').textContent!==String(b)){$('bpmv').textContent=b;$('bpm').value=b}const l=source==='mic'?'ฟังจาก'+earName+' '+b+' BPM':source==='file'?'ไฟล์เพลง '+b+' BPM':'';if($('live').lastChild.textContent!==l)$('live').lastChild.textContent=l};
-const setBpm=b=>{BPM=min(MAX,max(MIN,b));showBpm()};
+const setBpm=b=>{if(!Number.isFinite(b)){oops('tempo',new Error('tempo was '+b));return}BPM=min(MAX,max(MIN,b));showBpm()};
 const hush=()=>{tabVid=null;ear?.stream?.getTracks().forEach(k=>k.stop());if(ear?.audio&&ear.audio!==clip){ear.audio.pause();URL.revokeObjectURL(ear.audio.src)}ear?.ac.close();ear=null;amp=1;pull=0;heard=[];off=0;quiet=0;lockT=-9;kOn=0};
 const setSource=k=>{source=k;document.querySelectorAll('[data-src]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.src===k));$('bpm').disabled=k!=='bpm';$('tap').hidden=k!=='bpm';$('auto').hidden=k==='bpm';$('gainbox').hidden=k!=='mic';$('live').hidden=$('wavebox').hidden=k==='bpm';if(k==='bpm'){$('scope').hidden=true;$('live').setAttribute('aria-pressed',false)}quietT=9;hearing=false;hist.fill(0);$('heard').textContent='ยังไม่มีเสียงเข้า';$('micb').setAttribute('aria-pressed',k==='mic');if(k==='bpm')say('');showBpm()};
 const open=(ac,node,more)=>{const an=ac.createAnalyser(),g=ac.createGain();an.fftSize=16384;g.gain.value=more.stream?micGain*micVol:1;node.connect(g);const fa=ac.createAnalyser();fa.fftSize=2048;fa.smoothingTimeConstant=.55;g.connect(an);g.connect(fa);ear={ac,an,fa,g,buf:new Float32Array(an.fftSize),on:onsets(ac.sampleRate),ch:chords(ac.sampleRate),at:ac.currentTime,...more};chLast='';chHist=[];$('chh').textContent='';mult=1;document.querySelectorAll('[data-mult]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mult==='1'));say('กำลังจับจังหวะ รอประมาณ 4 วินาที')};
@@ -3831,8 +3868,8 @@ const listen=real=>{chCard(real);if(!ear){if(aiOn)aiIdle();return}const e=ear,no
  $('yhush').onclick=()=>{ytHush=!ytHush;$('yhush').setAttribute('aria-pressed',ytHush)};
  $('edgeb').onclick=()=>{edgeOn=!edgeOn;$('edgeb').setAttribute('aria-pressed',edgeOn);placeScreens()};
  {const b=document.querySelectorAll('[data-side]');b.forEach(q=>q.setAttribute('aria-pressed',+q.dataset.side===ytSide));b.forEach(o=>o.onclick=()=>{ytSide=+o.dataset.side;try{localStorage.setItem('ytSide',ytSide)}catch(e){}b.forEach(q=>q.setAttribute('aria-pressed',q===o));placeScreens()})}
- {const pick1=(k,f)=>{const b=document.querySelectorAll(`[data-${k}]`);b.forEach(o=>o.onclick=()=>{f(o.dataset[k]);b.forEach(q=>q.setAttribute('aria-pressed',q===o))})};pick1('bp',v=>{beamPat=+v});pick1('tsad',v=>{tsAd=v==='1'});pick1('talk',v=>{talkMode=v});pick1('chase',v=>{chase=v});$('edmauto').onclick=()=>{edmAuto=!edmAuto;$('edmauto').setAttribute('aria-pressed',edmAuto)};pick1('show',v=>{showMode=v;lookT=0;if(v==='drop'){blT=-1;if(dropFx)finale()}});$('dropfx').setAttribute('aria-pressed',dropFx);$('dropfx').onclick=()=>{dropFx=!dropFx;$('dropfx').setAttribute('aria-pressed',dropFx)};pick1('lpat',v=>lasPat=+v);pick1('gpat',v=>goboPat=+v);
-  document.querySelectorAll('[data-rig]').forEach(b=>{const k=b.dataset.rig;b.setAttribute('aria-pressed',rigOn[k]);b.onclick=()=>{rigOn[k]=!rigOn[k];b.setAttribute('aria-pressed',rigOn[k])}});
+ {const pick1=(k,f)=>{const b=document.querySelectorAll(`[data-${k}]`);b.forEach(o=>o.onclick=()=>{f(o.dataset[k]);b.forEach(q=>q.setAttribute('aria-pressed',q===o))})};pick1('bp',v=>{beamPat=+v});pick1('tsad',v=>{tsAd=v==='1'});pick1('talk',v=>{talkMode=v});pick1('chase',v=>{chase=v});$('edmauto').onclick=()=>{edmAuto=!edmAuto;$('edmauto').setAttribute('aria-pressed',edmAuto)};pick1('show',v=>{showMode=v;lookT=0;if(v==='drop'){blT=-1;if(dropFx)finale()}});$('dropfx').setAttribute('aria-pressed',dropFx);$('dropfx').onclick=()=>{dropFx=!dropFx;$('dropfx').setAttribute('aria-pressed',dropFx)};pick1('lpat',v=>lasPat=+v);pick1('gpat',v=>{const n=+v;goboPat=Number.isInteger(n)&&n>=-1&&n<GOBO.length?n:-1});
+  try{const o=JSON.parse(localStorage.getItem('rigOn')||'{}');for(const k in rigOn)if(typeof o[k]==='boolean')rigOn[k]=o[k]}catch(_){}document.querySelectorAll('[data-rig]').forEach(b=>{const k=b.dataset.rig;b.setAttribute('aria-pressed',rigOn[k]);b.onclick=()=>{rigOn[k]=!rigOn[k];b.setAttribute('aria-pressed',rigOn[k]);try{localStorage.setItem('rigOn',JSON.stringify(rigOn))}catch(_){}}});
   $('ecob').onclick=()=>{eco=!eco;$('ecob').setAttribute('aria-pressed',eco);quality=eco?2:0;lodAt.x=1e4;size()};$('vled').onclick=()=>{vidLed=!vidLed;$('vled').setAttribute('aria-pressed',vidLed)}}
  $('gate').onclick=async()=>{gateOn=!gateOn;$('gate').setAttribute('aria-pressed',gateOn);if(gateOn&&!ear)await useMic()};
  $('vol').oninput=e=>{micVol=+e.target.value/100;$('volv').textContent=e.target.value;if(micVol<1&&autoGain){autoGain=false;$('gauto').setAttribute('aria-pressed',false)}setGain(micGain)};$('gain').oninput=e=>{autoGain=false;$('gauto').setAttribute('aria-pressed',false);setGain(+e.target.value)};$('gauto').onclick=()=>{autoGain=!autoGain;$('gauto').setAttribute('aria-pressed',autoGain)};
@@ -3979,7 +4016,7 @@ const TITLE=document.title;new MutationObserver(ms=>{if(lang!=='en')return;for(c
 flush();buildCrowd();setStage(0);size();go('front',true);step(.016);refreshEnv();
 const draw=dt=>{if(tour>=0){tour-=dt;if(tour<0){tour=SHOW;setStage((stages.indexOf(active)+1)%stages.length);fire()}const x='เปลี่ยนเวทีใน '+Math.ceil(tour)+' วินาที';if($('left').textContent!==x)$('left').textContent=x}if(dirOn)dirStep(dt);else if(fly){fly.k=min(1,fly.k+dt/1.6);const k=fly.k*fly.k*(3-2*fly.k);cam.position.lerpVectors(fly.a,fly.b,k);ctl.target.lerpVectors(fly.c,fly.d,k);if(fly.k===1)fly=null}ctl.update();if(cam.position.y<1.6)cam.position.y=1.6;if(active.hall&&!dirOn&&!cdZero){const p=cam.position;if(hallOut)p.y=max(p.y,78);else{p.x=max(-59,min(59,p.x));p.z=max(-20,min(101,p.z));p.y=max(hallY(p.z)+2.3,min(66,p.y))}}lod();if(!glLost){comp.render();readMask()}if(ytObj){ytSeen();cssR.render(cssS,cam)}};
 let last=performance.now(),run=true,slow=0;
-const loop=now=>{if(!run)return;requestAnimationFrame(loop);const cap=ytFrame&&ytState!==2?(ytBest?49:ytSmooth?31:15.5):15.5;if(now-last<cap)return;const real=(now-last)/1000,dt=min(.05,max(0,real));last=now;realDt=calm?0:min(.5,max(0,real));listen(min(.5,max(0,real)));step(calm?dt*.25:dt);draw(dt);
+const loop=now=>{if(!run)return;requestAnimationFrame(loop);const cap=ytFrame&&ytState!==2?(ytBest?49:ytSmooth?31:15.5):15.5;if(now-last<cap)return;const real=(now-last)/1000,dt=min(.05,max(0,real));last=now;realDt=calm?0:min(.5,max(0,real));try{listen(min(.5,max(0,real)))}catch(e){oops('listen',e)}try{step(calm?dt*.25:dt)}catch(e){oops('step',e)}draw(dt);
  // step the quality down when the device cannot keep up
  if(real>(cap>20?.055:.036)&&real<.5){if(++slow>70&&quality<2){slow=0;quality++;if(quality===1)size();lodAt.x=1e4}}else slow=max(0,slow-1);
  if(real<.5)govFeed(real,cap)};
@@ -4005,6 +4042,27 @@ const autoSet=(on,user)=>{autoAll=on;for(const id of['autoall','asyn'])$(id).set
  if(!edmAuto)$('edmauto').click();if(!genreOn)$('aign').click();if(!aiLight)$('ailt').click();if(!aiCol)$('aicl').click();if(scheme){scheme=0;mark('g-col',0);for(const g of['g-pop','g-rock','g-jazz'])mark(g,-1);paint();envDirty=.05}
  if(user&&!aiOn)setAi(true)};
 $('autoall').onclick=$('asyn').onclick=()=>autoSet(!autoAll,true);
+{// v93 phone layout: one Stage button and one Camera button that open their panels, a one-line AI readout, and the top buttons mirrored inside settings
+const mq=matchMedia('(max-width:600px)'),B=document.body,en=()=>document.documentElement.lang==='en';
+const mk=(id,lab,svg)=>{const w=document.createElement('button');w.id=id;w.type='button';w.setAttribute('aria-label',lab);w.setAttribute('aria-expanded','false');w.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+svg+'</svg><span>'+lab+'</span>';B.append(w);return w};
+const ms=mk('mstg','Stage','<rect x="4" y="8" width="16" height="10" rx="2"/><path d="M4 21h16M9 8V5h6v3"/>'),mc=mk('mcam','Camera','<rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 11l5-3v8l-5-3z"/>');
+const shut=()=>{B.classList.remove('pstg','pcam');ms.setAttribute('aria-expanded','false');mc.setAttribute('aria-expanded','false')};
+const tog=(c,b)=>()=>{const o=!B.classList.contains(c);shut();if(o){B.classList.add(c);b.setAttribute('aria-expanded','true')}};
+ms.onclick=tog('pstg',ms);mc.onclick=tog('pcam',mc);
+for(const id of['stg','cams'])$(id).addEventListener('click',e=>{if(mq.matches&&e.target.closest('button'))shut()});
+$('c').addEventListener('pointerdown',()=>{if(mq.matches){shut();B.classList.remove('aiopen')}});
+const al=document.createElement('button');al.id='ail';al.type='button';al.innerHTML='<canvas width="56" height="28" aria-hidden="true"></canvas><span></span><em aria-hidden="true"></em>';B.append(al);
+const ax=al.firstChild.getContext('2d'),at=al.children[1],ae=al.children[2];let aLast='',aPal='';
+al.onclick=()=>{if(!ear){$('micb').click();return}shut();B.classList.toggle('aiopen')};
+setInterval(()=>{if(!mq.matches)return;let s,p='';
+ if(ear){const c=$('chn').textContent.trim(),m=$('chm').textContent.replace(/\s+/g,' ').trim();s=Math.round(BPM)+' BPM'+(c&&c!=='–'?' · '+c:'')+(m?' · '+m:'');p=$('chp').innerHTML}
+ else s=en()?'Tap to listen by microphone':'แตะเพื่อฟังเพลงจากไมค์';
+ if(s!==aLast){aLast=s;at.textContent=s;al.setAttribute('aria-label',s)}if(p!==aPal){aPal=p;ae.innerHTML=p}
+ ax.clearRect(0,0,56,28);if(ear){try{ax.drawImage($('eq'),0,0,56,28)}catch(_){}}else{ax.fillStyle='#7fe0ff';for(let i=0;i<4;i++)ax.fillRect(8+i*11,14-[3,7,10,5][i],6,[6,14,20,10][i])}},300);
+const row=document.createElement('div');row.id='mrow';const PX=[['micb','ฟังจากไมค์','Listen by mic'],['gate','ไฟติดเมื่อมีเสียง','Lights only with sound'],['asyn','ซิงก์อัตโนมัติ','Auto sync'],['gacc','บัญชี Google','Google account'],['full','เต็มจอ','Full screen']].map(([id,th,e])=>{const o=$(id),b=document.createElement('button');b.type='button';b.onclick=()=>{o.click();setTimeout(sync,80)};row.append(b);return{o,b,th,e}});
+const sync=()=>{for(const x of PX){const t=en()?x.e:x.th;if(x.b.textContent!==t)x.b.textContent=t;x.b.hidden=x.o.hidden;const a=x.o.getAttribute('aria-pressed');if(a===null)x.b.removeAttribute('aria-pressed');else x.b.setAttribute('aria-pressed',a)}};
+{const tb=$('tabs');tb.parentNode.insertBefore(row,tb.nextSibling)}sync();$('gear').addEventListener('click',()=>{shut();setTimeout(sync,30)});setInterval(()=>{if(mq.matches&&!$('set').hidden)sync()},700);
+}
 // choosing anything by hand ends "all automatic"
 document.addEventListener('click',e=>{if(!e.isTrusted||!autoAll)return;const b=e.target.closest('[data-show],[data-bp],[data-lpat],[data-gpat],[data-chase],[data-talk],#g-col button,#g-pop button,#g-rock button,#g-jazz button,#edmauto,#aign,#ailt,#aicl');if(!b)return;const v=b.dataset.show??b.dataset.bp??b.dataset.lpat??b.dataset.gpat??b.dataset.chase??b.dataset.talk;if(v==='auto'||v==='-1')return;autoSet(false)},true);
 $('own').addEventListener('input',e=>{if(e.isTrusted&&autoAll)autoSet(false)});
