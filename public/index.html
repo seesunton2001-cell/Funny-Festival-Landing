@@ -127,6 +127,7 @@ body.clean #mstg,body.clean #mcam,body.clean #ail{visibility:hidden}
 body.ytap #yt{z-index:6;pointer-events:auto}body.ytap #c{opacity:.2;pointer-events:none}
 #toast94{position:fixed;left:50%;top:112px;transform:translateX(-50%);z-index:8;max-width:calc(100vw - 28px);padding:9px 14px;border-radius:12px;background:rgba(14,20,38,.92);border:1px solid #ffd23a;color:#fff;font:600 13.5px/1.35 system-ui,sans-serif;text-align:center}
 body.clean #ysnd{visibility:hidden}
+@media(min-width:601px){#ysnd{left:auto;right:18px;transform:none;width:40px;height:40px;padding:0;justify-content:center;border-radius:50%;background:rgba(14,20,38,.5)}#ysnd span{display:none}#ysnd.need::before{content:attr(data-tip);position:absolute;right:50px;top:50%;transform:translateY(-50%);white-space:nowrap;font:800 13px/1 system-ui,sans-serif;padding:7px 12px;border-radius:11px;background:#ffd23a;color:#0b0618}body.ytap #ysnd.need::before{display:none}}
 @media(max-width:600px){
 html body #ysnd{left:calc(50% + 81px);top:auto!important;bottom:30px;transform:none;width:40px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center;background:rgba(14,20,38,.4);border:1px solid rgba(255,255,255,.2);z-index:3;color:#fff}
 html body #ysnd[aria-pressed=true]{background:#1d6f86;border-color:#7fe0ff}
@@ -245,10 +246,10 @@ import {mergeGeometries,mergeVertices} from 'three/addons/utils/BufferGeometryUt
 
 // throw away anything an older copy of this page left in the browser, so a reopened page is always the new one
 try{caches?.keys().then(k=>k.forEach(n=>caches.delete(n)));navigator.serviceWorker?.getRegistrations().then(r=>r.forEach(x=>x.unregister()))}catch(e){}
-const VERSION='v94';window.MOB94=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<1100;const __seen={},oops=(k,e)=>{if(!__seen[k]){__seen[k]=1;console.error('[stage] '+k+':',e)}}; // shown in the settings panel and in the file name, raised on every update
+const VERSION='v95';window.MOB94=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<1100;const __seen={},oops=(k,e)=>{if(!__seen[k]){__seen[k]=1;console.error('[stage] '+k+':',e)}}; // shown in the settings panel and in the file name, raised on every update
 const $=id=>document.getElementById(id), {sin,cos,PI,abs,min,max,sqrt,floor}=Math;
 const outside=!(window.claude||/claude|anthropic/i.test(location.hostname)); // a copy opened on its own, not inside Claude
-const edgeU={value:0};let edgeOn=true,ytObj=null,wallK=1,ytSide=(()=>{try{const v=localStorage.getItem('ytSide');return v===null?0:+v}catch(e){return 0}})(),ytState=null,ytHush=true,moveK=1,yq=false,yl=1;
+const edgeU={value:0};let edgeOn=true,ytObj=null,wallK=1,ytSide=(()=>{try{if(!localStorage.getItem('side95')){localStorage.removeItem('ytSide');localStorage.setItem('side95','1')}const v=localStorage.getItem('ytSide');return v===null?-1:+v}catch(e){return -1}})(),ytState=null,ytHush=true,moveK=1,yq=false,yl=1;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let seed=7; const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
 const rr=(a,b)=>a+rnd()*(b-a), pick=a=>a[floor(rnd()*a.length)], lerp=THREE.MathUtils.lerp, smooth=THREE.MathUtils.smoothstep;
@@ -4091,7 +4092,7 @@ const base=()=>ytSrc.url.replace(/&start=\d+/,'').replace(/&index=\d+/,''),here=
 const lab=()=>{const live=!!ytFrame&&!ytSrc?.doc;if(sb.hidden===live)sb.hidden=!live;if(!live){if(flat)unflat(false);need=false;step=0;return}
  const on=!ytMuted&&!need,t=need?(en()?'Tap for sound':'แตะเพื่อเปิดเสียง'):on?(en()?'Sound on':'เสียงเปิด'):(en()?'Sound off':'เสียงปิด'),s=mq.matches?(en()?'Sound':'เสียง'):t;
  sb.classList.toggle('need',need);if(sb.getAttribute('aria-pressed')!==String(on))sb.setAttribute('aria-pressed',String(on));if(sb.lastChild.textContent!==s)sb.lastChild.textContent=s;if(sb.dataset.tip!==(need?t:''))sb.dataset.tip=need?t:'';if(sb.getAttribute('aria-label')!==t)sb.setAttribute('aria-label',t);
- if(!mq.matches){const c=$('cdchip'),y=c&&!c.hidden?Math.round(c.getBoundingClientRect().bottom+8):76;if(sb.style.top!==y+'px')sb.style.top=y+'px'}else if(sb.style.top)sb.style.top='';
+ if(sb.title!==t)sb.title=t;if(!mq.matches){let y=14;const W=innerWidth,Hh=innerHeight;for(const e of document.querySelectorAll('body>button,body>div,body>nav,body>p,body>section,header')){if(e===sb||e.id==='ytapb'||e.id==='toast94'||e.id==='set'||e.id==='yt'||e.hidden)continue;const cs=getComputedStyle(e);if(cs.position!=='fixed'||cs.display==='none'||cs.visibility==='hidden')continue;const r=e.getBoundingClientRect();if(r.width<3||r.height<3||r.width>W*.6||r.right<W-66||r.top>Hh*.45)continue;y=Math.max(y,Math.round(r.bottom+8))}if(sb.style.top!==y+'px')sb.style.top=y+'px'}else if(sb.style.top)sb.style.top='';
  if(step===3&&ytState===1&&real!==true)unflat(true);if(step===2&&need&&ytState===1&&real===false){need=false;step=0}};
 const glue=()=>{if(!flat||!ytObj)return;const D=40,H=2*D*Math.tan(cam.fov*Math.PI/360),W=H*cam.aspect;cam.getWorldDirection(v3);ytObj.position.copy(cam.position).addScaledVector(v3,D);ytObj.quaternion.copy(cam.quaternion);ytObj.scale.setScalar(min(.92*W/1280,.5*H/720));raf=requestAnimationFrame(glue)};
 const goFlat=()=>{const f=ytFrame;if(!f||!ytSrc||ytSrc.doc)return;step=3;flat=true;B.classList.add('ytap');tb.firstChild.textContent=en()?'Tap the video once for sound':'แตะที่วิดีโอ 1 ครั้งเพื่อเปิดเสียง';tb.lastChild.textContent=en()?'Skip':'ข้าม';tb.hidden=false;const h=here();ytState=null;real=null;f.src=base().replace('autoplay=1','autoplay=0').replace('controls=0','controls=1')+h;glue()};
