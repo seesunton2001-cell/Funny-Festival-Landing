@@ -230,7 +230,7 @@ import {mergeGeometries,mergeVertices} from 'three/addons/utils/BufferGeometryUt
 
 // throw away anything an older copy of this page left in the browser, so a reopened page is always the new one
 try{caches?.keys().then(k=>k.forEach(n=>caches.delete(n)));navigator.serviceWorker?.getRegistrations().then(r=>r.forEach(x=>x.unregister()))}catch(e){}
-const VERSION='v93';const __seen={},oops=(k,e)=>{if(!__seen[k]){__seen[k]=1;console.error('[stage] '+k+':',e)}}; // shown in the settings panel and in the file name, raised on every update
+const VERSION='v93.1';const __seen={},oops=(k,e)=>{if(!__seen[k]){__seen[k]=1;console.error('[stage] '+k+':',e)}}; // shown in the settings panel and in the file name, raised on every update
 const $=id=>document.getElementById(id), {sin,cos,PI,abs,min,max,sqrt,floor}=Math;
 const outside=!(window.claude||/claude|anthropic/i.test(location.hostname)); // a copy opened on its own, not inside Claude
 const edgeU={value:0};let edgeOn=true,ytObj=null,wallK=1,ytSide=(()=>{try{const v=localStorage.getItem('ytSide');return v===null?0:+v}catch(e){return 0}})(),ytState=null,ytHush=true,moveK=1,yq=false,yl=1;
@@ -3830,7 +3830,7 @@ let asking=false;
 const useMic=async()=>{if(asking)return;asking=true;hush();setSource('bpm');say('กำลังขอใช้ไมค์');let stream;
  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});stopSong();const ac=new AudioContext();await ac.resume();earName='ไมค์';open(ac,ac.createMediaStreamSource(stream),{stream});setSource('mic');stream.getTracks()[0].onended=()=>{hush();setSource('bpm');say('ไมค์ถูกตัดการเชื่อมต่อ')}}
  catch(e){stream?.getTracks().forEach(k=>k.stop());hush();setSource('bpm');say(e?.name==='NotFoundError'?'ไม่พบไมค์ในเครื่องนี้':'ยังใช้ไมค์ไม่ได้ ถ้าเพิ่งกดอนุญาต ให้กดปุ่มไมค์อีกครั้ง ถ้ายังไม่ได้ ใช้ไฟล์เพลงหรือเคาะจังหวะแทน')}asking=false};
-const useTab=async()=>{if(asking)return;asking=true;hush();let stream;
+const useTab=async()=>{if(window.__ios93??(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))){if(!ear&&!asking)useMic();return}if(asking)return;asking=true;hush();let stream;
  try{stream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:8,max:10},width:{max:640},height:{max:360}},audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},preferCurrentTab:true,selfBrowserSurface:'include',systemAudio:'include'});if(!stream.getAudioTracks().length)throw new Error('noaudio');
   stopSong();const ac=new AudioContext();await ac.resume();earName='แท็บนี้';open(ac,ac.createMediaStreamSource(stream),{stream});if(stream.getVideoTracks()[0]?.getSettings().displaySurface==='browser'){const v=document.createElement('video');v.muted=true;v.playsInline=true;v.srcObject=stream;v.play().catch(()=>{});tabVid=v;stream.getVideoTracks()[0].applyConstraints({frameRate:{max:10},width:{max:640},height:{max:360}}).catch(()=>{})}setSource('mic');stream.getAudioTracks()[0].onended=()=>{hush();setSource('bpm')}}
  catch(e){stream?.getTracks().forEach(k=>k.stop());hush();setSource('bpm');say(e?.message==='noaudio'?'ไม่ได้เสียงจากแท็บ ตอนเลือกแท็บต้องเปิด "แชร์เสียงของแท็บ" ด้วย':'ฟังเสียงจากแท็บไม่ได้ในเบราว์เซอร์นี้ ใช้ "ฟังจากไมค์" แทนได้')}asking=false};
